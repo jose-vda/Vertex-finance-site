@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vertex Finance — App de finanças pessoais simples e moderno</title>
+    <meta name="description" content="Vertex Finance é o app de finanças pessoais simples e gratuito para acompanhar receitas, despesas, património e metas, com um visual moderno em modo escuro." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='18' font-weight='bold' fill='%23050505' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vertex Finance — App de finanças pessoais simples e moderno" />
+    <meta property="og:description" content="App gratuito para receitas, despesas, património e metas. Modo escuro, multi-moeda, sem anúncios." />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vertex Finance" />
+    <meta name="twitter:description" content="App de finanças pessoais simples e gratuito. Modo escuro, metas e calculadora de juros compostos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>(function(){var t=localStorage.getItem('vertex-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})()</script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link" data-i18n="skipToContent">Saltar para o conteudo</a>
+    <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper">
+      <div class="bg-glow bg-glow--1"></div>
+      <div class="bg-glow bg-glow--2"></div>
+      <div class="bg-glow bg-glow--3"></div>
+
+      <!-- HEADER -->
+      <header class="header">
+        <div class="container header__inner">
+          <a href="#main" class="logo">
+            <div class="logo__icon"><span>V</span></div>
+            <span class="logo__text">Vertex Finance</span>
+          </a>
+          <nav class="nav" aria-label="Main">
+            <ul class="nav__links" id="nav-links">
+              <li><a href="#features" class="nav__link" data-i18n="navFeatures">Recursos</a></li>
+              <li><a href="#how-it-works" class="nav__link" data-i18n="navHowItWorks">Como funciona</a></li>
+              <li><a href="#calculator" class="nav__link" data-i18n="navCalculator">Calculadora</a></li>
+              <li><a href="#download" class="nav__link" data-i18n="navDownload">Download</a></li>
+            </ul>
+            <div class="nav__actions">
+              <div class="lang-switch" role="group" aria-label="Idioma">
+                <button type="button" class="lang-btn lang-btn--active" data-lang="pt">PT</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+              </div>
+              <button type="button" class="theme-btn" aria-label="Alternar tema" id="theme-toggle">
+                <svg class="theme-btn__icon theme-btn__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="theme-btn__icon theme-btn__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </button>
+              <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- HERO -->
+        <section class="hero">
+          <div class="container hero__inner">
+            <div class="hero__content" data-reveal>
+              <div class="hero__badge" data-i18n="heroBadge">100% gratis &bull; iOS e Android</div>
+              <h1 class="hero__title">
+                <span data-i18n="heroTitle1">As suas financas</span><br>
+                <span class="hero__highlight" data-i18n="heroTitle2">simples e claras.</span>
+              </h1>
+              <p class="hero__desc" data-i18n="heroDesc">Receitas, despesas, patrimonio e metas num so lugar. Interface escura, limpa e sem ruido — sem anuncios nem subscricoes escondidas.</p>
+              <div class="hero__ctas">
+                <a href="#download" class="btn btn--primary btn--lg" data-i18n="heroCta1">Descarregar gratis</a>
+                <a href="#features" class="btn btn--outline btn--lg" data-i18n="heroCta2">Ver recursos</a>
+              </div>
+              <div class="hero__stats">
+                <div class="hero__stat">
+                  <span class="hero__stat-value">4</span>
+                  <span class="hero__stat-label" data-i18n="heroStat1">Moedas suportadas</span>
+                </div>
+                <div class="hero__stat">
+                  <span class="hero__stat-value">2</span>
+                  <span class="hero__stat-label" data-i18n="heroStat2">Idiomas</span>
+                </div>
+                <div class="hero__stat">
+                  <span class="hero__stat-value">0 &euro;</span>
+                  <span class="hero__stat-label" data-i18n="heroStat3">Para sempre</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero__phone" data-reveal>
+              <div class="phone">
+                <div class="phone__frame">
+                  <div class="phone__notch"></div>
+                  <div class="phone__screen">
+                    <div class="phone__status-bar">
+                      <span>9:41</span>
+                      <div class="phone__status-icons">
+                        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="4" width="3" height="8" rx="1" opacity=".4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" opacity=".6"/><rect x="9" y="1" width="3" height="11" rx="1" opacity=".8"/><rect x="13.5" y="0" width="2.5" height="12" rx="1"/></svg>
+                        <svg width="16" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="10" x2="23" y2="14"/></svg>
+                      </div>
+                    </div>
+                    <div class="phone__header">
+                      <p class="phone__greeting" data-i18n="phoneGreeting">Ola, Jose</p>
+                      <p class="phone__patrimony-label" data-i18n="phonePatLabel">Patrimonio liquido</p>
+                      <p class="phone__patrimony-value">&euro;12 450,00</p>
+                      <div class="phone__patrimony-change">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+                        <span>+3.2%</span>
+                      </div>
+                    </div>
+                    <div class="phone__chart-area">
+                      <svg viewBox="0 0 200 80" class="phone__mini-chart" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.3"/>
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M0,65 Q20,60 40,55 T80,40 T120,30 T160,18 T200,8 V80 H0 Z" fill="url(#chartGrad)"/>
+                        <path d="M0,65 Q20,60 40,55 T80,40 T120,30 T160,18 T200,8" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                      </svg>
+                    </div>
+                    <div class="phone__quick-actions">
+                      <div class="phone__action phone__action--income">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 5 19 12"/></svg>
+                        <span data-i18n="phoneIncome">Receita</span>
+                      </div>
+                      <div class="phone__action phone__action--expense">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                        <span data-i18n="phoneExpense">Despesa</span>
+                      </div>
+                      <div class="phone__action phone__action--goals">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <span data-i18n="phoneGoals">Metas</span>
+                      </div>
+                    </div>
+                    <div class="phone__transactions">
+                      <div class="phone__tx">
+                        <div class="phone__tx-icon phone__tx-icon--green">+</div>
+                        <div class="phone__tx-info">
+                          <span class="phone__tx-name" data-i18n="phoneTx1Name">Salario</span>
+                          <span class="phone__tx-cat" data-i18n="phoneTx1Cat">Trabalho</span>
+                        </div>
+                        <span class="phone__tx-amount phone__tx-amount--green">+&euro;2 100</span>
+                      </div>
+                      <div class="phone__tx">
+                        <div class="phone__tx-icon phone__tx-icon--red">-</div>
+                        <div class="phone__tx-info">
+                          <span class="phone__tx-name" data-i18n="phoneTx2Name">Supermercado</span>
+                          <span class="phone__tx-cat" data-i18n="phoneTx2Cat">Alimentacao</span>
+                        </div>
+                        <span class="phone__tx-amount phone__tx-amount--red">-&euro;87,50</span>
+                      </div>
+                      <div class="phone__tx">
+                        <div class="phone__tx-icon phone__tx-icon--green">+</div>
+                        <div class="phone__tx-info">
+                          <span class="phone__tx-name" data-i18n="phoneTx3Name">Freelance</span>
+                          <span class="phone__tx-cat" data-i18n="phoneTx3Cat">Extra</span>
+                        </div>
+                        <span class="phone__tx-amount phone__tx-amount--green">+&euro;350</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MARQUEE SOCIAL PROOF -->
+        <section class="social-proof" aria-label="Depoimentos">
+          <div class="marquee">
+            <div class="marquee__track" id="marquee-track">
+              <div class="marquee__item"><span class="marquee__star">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span data-i18n="testimonial1">"Finalmente um app que nao complica."</span> <strong>Maria S.</strong></div>
+              <div class="marquee__item"><span class="marquee__star">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span data-i18n="testimonial2">"A calculadora de juros compostos ajudou-me a planear a reforma."</span> <strong>Pedro R.</strong></div>
+              <div class="marquee__item"><span class="marquee__star">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span data-i18n="testimonial3">"Melhor que os pagos que testei."</span> <strong>Ana L.</strong></div>
+              <div class="marquee__item"><span class="marquee__star">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span data-i18n="testimonial4">"Metas e marcos de conquista fazem toda a diferenca."</span> <strong>Carlos M.</strong></div>
+              <div class="marquee__item"><span class="marquee__star">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span data-i18n="testimonial5">"Zero enrolacao. Exatamente o que precisava."</span> <strong>Fernanda K.</strong></div>
+              <div class="marquee__item"><span class="marquee__star">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span data-i18n="testimonial6">"Consigo ver para onde vai o dinheiro."</span> <strong>Ricardo T.</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="section">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="section__tag" data-i18n="featuresTag">Recursos</span>
+              <h2 class="section__title" data-i18n="featuresTitle">Tudo o que importa, sem excesso.</h2>
+              <p class="section__desc" data-i18n="featuresDesc">O Vertex foi desenhado para fazer o essencial muito bem: registar movimentos, ver o patrimonio a evoluir e planear metas com clareza.</p>
+            </div>
+            <div class="features">
+              <article class="feat" data-reveal>
+                <div class="feat__icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                </div>
+                <h3 class="feat__title" data-i18n="feat1Title">Receitas e despesas</h3>
+                <p class="feat__desc" data-i18n="feat1Desc">Registe entradas e saidas por categoria. Veja totais por mes, ultimos 6 meses, ano ou periodo completo.</p>
+              </article>
+              <article class="feat" data-reveal>
+                <div class="feat__icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                </div>
+                <h3 class="feat__title" data-i18n="feat2Title">Patrimonio em tempo real</h3>
+                <p class="feat__desc" data-i18n="feat2Desc">Acompanhe o patrimonio liquido a cada lancamento e veja como as decisoes de hoje se acumulam no longo prazo.</p>
+              </article>
+              <article class="feat" data-reveal>
+                <div class="feat__icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h3 class="feat__title" data-i18n="feat3Title">Planeamento de metas</h3>
+                <p class="feat__desc" data-i18n="feat3Desc">Descubra quanto investir por mes para chegar a sua meta na data desejada, com juros compostos.</p>
+              </article>
+              <article class="feat" data-reveal>
+                <div class="feat__icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 9 8 12 8s5-4 7.5-4a2.5 2.5 0 0 1 0 5H18"/><path d="M18 15h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 15H4.5a2.5 2.5 0 0 1 0 5C7 20 9 16 12 16s5 4 7.5 4a2.5 2.5 0 0 0 0-5H18"/></svg>
+                </div>
+                <h3 class="feat__title" data-i18n="feat4Title">Marcos de conquista</h3>
+                <p class="feat__desc" data-i18n="feat4Desc">Visualize a escalada ate ao seu objetivo com marcos claros — 10%, 25%, 50%, 75% e 100%.</p>
+              </article>
+              <article class="feat" data-reveal>
+                <div class="feat__icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </div>
+                <h3 class="feat__title" data-i18n="feat5Title">Analises visuais</h3>
+                <p class="feat__desc" data-i18n="feat5Desc">Graficos simples para perceber para onde vai o dinheiro, sem dashboards sobrecarregados.</p>
+              </article>
+              <article class="feat" data-reveal>
+                <div class="feat__icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <h3 class="feat__title" data-i18n="feat6Title">Idioma e moeda</h3>
+                <p class="feat__desc" data-i18n="feat6Desc">App em portugues e ingles. Suporte a EUR, USD, GBP e BRL — pronto para quem vive entre paises.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works" class="section section--alt">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="section__tag" data-i18n="howTag">Como funciona</span>
+              <h2 class="section__title" data-i18n="howTitle">3 passos para o controlo total.</h2>
+            </div>
+            <div class="steps">
+              <div class="step" data-reveal>
+                <div class="step__number">1</div>
+                <h3 class="step__title" data-i18n="step1Title">Registe os seus movimentos</h3>
+                <p class="step__desc" data-i18n="step1Desc">Adicione receitas e despesas com um toque. Categorize tudo de forma rapida e intuitiva.</p>
+              </div>
+              <div class="step" data-reveal>
+                <div class="step__number">2</div>
+                <h3 class="step__title" data-i18n="step2Title">Acompanhe a evolucao</h3>
+                <p class="step__desc" data-i18n="step2Desc">Veja o patrimonio a crescer em tempo real com graficos e analises claras, sem complicacoes.</p>
+              </div>
+              <div class="step" data-reveal>
+                <div class="step__number">3</div>
+                <h3 class="step__title" data-i18n="step3Title">Defina e alcance metas</h3>
+                <p class="step__desc" data-i18n="step3Desc">Crie metas financeiras com prazos e acompanhe marcos de 10% a 100% ate a conquista total.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CALCULATOR -->
+        <section id="calculator" class="section">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="section__tag" data-i18n="calcTag">Calculadora</span>
+              <h2 class="section__title" data-i18n="calcTitle">Simule o crescimento do seu patrimonio.</h2>
+              <p class="section__desc" data-i18n="calcDesc">Valor inicial, aporte mensal, taxa de juros e periodo. Veja o impacto dos juros compostos em tempo real.</p>
+            </div>
+            <div class="calc" data-reveal>
+              <div class="calc__form">
+                <label class="calc__field">
+                  <span data-i18n="calcInitial">Valor inicial (&euro;)</span>
+                  <input type="number" id="calc-initial" min="0" step="100" value="5000" />
+                </label>
+                <label class="calc__field">
+                  <span data-i18n="calcMonthly">Aporte mensal (&euro;)</span>
+                  <input type="number" id="calc-monthly" min="0" step="50" value="200" />
+                </label>
+                <label class="calc__field">
+                  <span data-i18n="calcRate">Taxa de juros (% ao ano)</span>
+                  <input type="number" id="calc-rate" min="0" max="100" step="0.1" value="5" />
+                </label>
+                <label class="calc__field">
+                  <span data-i18n="calcPeriod">Periodo</span>
+                  <div class="calc__row">
+                    <input type="number" id="calc-period" min="1" max="600" value="10" />
+                    <select id="calc-unit">
+                      <option value="years" data-i18n="calcYears">anos</option>
+                      <option value="months" data-i18n="calcMonths">meses</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+              <div class="calc__output">
+                <div class="calc__result">
+                  <span class="calc__result-label" data-i18n="calcResultLabel">Patrimonio estimado</span>
+                  <span class="calc__result-value" id="calc-total">&mdash;</span>
+                </div>
+                <div class="calc__details">
+                  <div class="calc__detail">
+                    <span class="calc__detail-label" data-i18n="calcInvestedLabel">Total investido</span>
+                    <span class="calc__detail-value" id="calc-invested">&mdash;</span>
+                  </div>
+                  <div class="calc__detail calc__detail--highlight">
+                    <span class="calc__detail-label" data-i18n="calcInterestLabel">Juros ganhos</span>
+                    <span class="calc__detail-value" id="calc-interest">&mdash;</span>
+                  </div>
+                </div>
+                <div class="calc__chart-wrap">
+                  <canvas id="calc-chart" height="220"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOWNLOAD -->
+        <section id="download" class="section section--alt">
+          <div class="container">
+            <div class="section__head section__head--center" data-reveal>
+              <span class="section__tag" data-i18n="downloadTag">Download</span>
+              <h2 class="section__title" data-i18n="downloadTitle">Em breve nas lojas.</h2>
+              <p class="section__desc" data-i18n="downloadDesc">O Vertex Finance estara disponivel gratuitamente na App Store e na Google Play. Sem anuncios, sem mensalidade.</p>
+            </div>
+            <div class="download-grid" data-reveal>
+              <a href="#download" class="store-card">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                <div>
+                  <span class="store-card__label" data-i18n="storeAppleLabel">Em breve na</span>
+                  <span class="store-card__name">App Store</span>
+                </div>
+              </a>
+              <a href="#download" class="store-card">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 0 1 0 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.801 8.99l-2.302 2.302-8.635-8.635z"/></svg>
+                <div>
+                  <span class="store-card__label" data-i18n="storeGoogleLabel">Em breve no</span>
+                  <span class="store-card__name">Google Play</span>
+                </div>
+              </a>
+              <a href="mailto:josevictorsilvafranca@gmail.com?subject=Vertex%20Finance%20-%20Avise-me" class="store-card store-card--notify">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span data-i18n="storeNotify">Avise-me quando estiver disponivel</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="section__tag" data-i18n="aboutTag">Sobre</span>
+              <h2 class="section__title" data-i18n="aboutTitle">Feito por quem entende de dinheiro e de codigo.</h2>
+            </div>
+            <div class="about" data-reveal>
+              <div class="about__photo-col">
+                <div class="about__photo-ring">
+                  <img src="./minha-foto.png" alt="Jose Victor" class="about__photo" width="120" height="120" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <div class="about__photo-fallback" style="display:none;">JV</div>
+                </div>
+                <h3 class="about__name">Jose Victor</h3>
+                <p class="about__role" data-i18n="aboutRole">Desenvolvedor independente</p>
+                <div class="about__socials">
+                  <a href="https://www.linkedin.com/in/jos%C3%A9-fran%C3%A7a/?locale=pt" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="about__social-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  </a>
+                  <a href="https://github.com/jose-vda" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="about__social-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                  </a>
+                  <a href="mailto:josevictorsilvafranca@gmail.com" aria-label="Email" class="about__social-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="about__text-col">
+                <p data-i18n="aboutP1">Vertex Finance nasceu da vontade de ter um app de financas pessoais que fosse simples de usar e que realmente ajudasse a tomar decisoes — sem complicacao nem assinaturas caras.</p>
+                <p data-i18n="aboutP2">Ola, sou o Jose Victor — desenvolvedor de software independente. Criei o Vertex Finance para simplificar a forma como acompanha gastos, metas e investimentos, tudo num so lugar.</p>
+                <div class="about__cta-box">
+                  <p data-i18n="aboutCtaText">Precisa de um sistema sob medida para o seu negocio? Posso ajudar a idealizar e desenvolver a solucao certa.</p>
+                  <a href="mailto:josevictorsilvafranca@gmail.com" class="btn btn--outline btn--sm" data-i18n="aboutCtaBtn">Falar sobre um projeto &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="container footer__inner">
+          <div class="footer__brand">
+            <div class="logo logo--sm">
+              <div class="logo__icon"><span>V</span></div>
+              <span class="logo__text">Vertex Finance</span>
+            </div>
+            <p class="footer__tagline" data-i18n="footerTagline">As suas financas sob controle.</p>
+          </div>
+          <div class="footer__links">
+            <a href="#features" data-i18n="navFeatures">Recursos</a>
+            <a href="#how-it-works" data-i18n="navHowItWorks">Como funciona</a>
+            <a href="#calculator" data-i18n="navCalculator">Calculadora</a>
+            <a href="#download" data-i18n="navDownload">Download</a>
+          </div>
+          <div class="footer__bottom">
+            <span id="footer-copy"></span>
+            <a href="#main" class="footer__top-link" data-i18n="footerBack">Voltar ao topo &uarr;</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script defer src="./main.js"></script>
+  </body>
+</html>
